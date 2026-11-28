@@ -1,72 +1,91 @@
-# Rolf : Windows Profile Cleanup Tools
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fardinbarashi/psGuiAndScriptRolf/refs/heads/main/githubRepoContentDeleteIfYouWant/img/logo.png" alt="Rolf" width="360">
+</p>
 
-![](githubRepoContentDeleteIfYouWant/img/logo.png)
+<h3 align="center">Find and remove inactive local Windows user profiles</h3>
 
-## Overview
-This repository contains two PowerShell-based tools (one GUI, one CLI) for managing and removing inactive local Windows user profiles.
-These tools are designed for IT administrators who manage shared workstations, lab environments, terminal servers, or enterprise devices where inactive profiles consume unnecessary disk space.
+<p align="center">
+  <img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1 | 7+">
+  <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?logo=windows&logoColor=white" alt="Windows 11">
+  <img src="https://img.shields.io/badge/GUI%20%2B%20CLI-XAML-0078D4" alt="GUI and CLI">
+  <img src="https://img.shields.io/badge/version-1.2-2EA44F" alt="Version 1.2">
+</p>
 
-## ⚠️ Warning
-Deleting a profile permanently removes:
-* User files
-* AppData
-* Desktop/Documents
-* Registry profile entries
+Rolf is a set of PowerShell tools for IT administrators who manage shared workstations, lab machines, terminal servers or enterprise devices where inactive profiles use disk space. Use the GUI for interactive cleanup on local and remote computers, or the CLI for scheduled runs.
 
-## News :
-### 1.2
-```
-Better code in the main script
-```
+> ⚠️ Deleting a profile permanently removes the user's files, AppData, Desktop, Documents and registry profile entries.
 
-## System requirements :
-### Runtime
-```
-GUI (PsGuiRolf) : Windows PowerShell 5.1 or PowerShell 7+
-CLI (PsRolfCli) : PowerShell 7.0 or later (requires -Version 7.0)
-Permissions     : Administrator
-Remote operations require WinRM (WSMan) or DCOM/WMI access and rights.
-```
+![PsGuiRolf](https://raw.githubusercontent.com/fardinbarashi/psGuiAndScriptRolf/refs/heads/main/githubRepoContentDeleteIfYouWant/img/7.jpg)
+
 ---
 
+## Tools
 
-The scripts are divided into:
+| Tool | Script | Use for |
+|---|---|---|
+| **PsGuiRolf** | `PsGuiRolf - Win11 - Remove-InactiveLocalUserProfiles.ps1` | Interactive cleanup on local and remote computers |
+| **PsRolfCli** | `PsRolfCli - Win11 - Remove-InactiveLocalUserProfiles.ps1` | Automated or scheduled cleanup |
+
+---
+
+## Features
+
+| Feature | What you get |
+|---|---|
+| **XAML interface** | Local and remote profile cleanup from one window |
+| **CIM operations** | Profiles handled through CIM, with WSMan to DCOM fallback |
+| **Registry cleanup** | Removes entries under `HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList` |
+| **Safety controls** | Default exclusions and a configurable inactivity limit |
+| **Logging and export** | Log of every run and exportable results |
+
+---
+
+## Requirements
+
+| Component | Requirement |
+|---|---|
+| **PsGuiRolf** | Windows PowerShell 5.1 or PowerShell 7+ |
+| **PsRolfCli** | PowerShell 7.0 or later |
+| **Permissions** | Administrator |
+| **Remote use** | WinRM (WSMan) or DCOM/WMI access and rights |
+
+---
+
+## Quick start
+
+**1. Download** the repository and run PowerShell as administrator.
+
+**2. Start the GUI**
+
+```powershell
+& '.\PsGuiRolf - Win11 - Remove-InactiveLocalUserProfiles.ps1'
 ```
-- GUI version (PsGuiRolf) for interactive administration.
-  XAML GUI for local and remote profile cleanup
-  Windows PowerShell : 5.1 or 7+
-  Permissions : Administrator 
-  Runs on win 11, Remove related registry entries under: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList 
-  CLI Parameter - Option change
-  $DaysFilterAccounts = (Get-Date).AddDays(-180)
 
-- CLI version (PsRolfCli) for automated or scheduled execution : 
-  Modern CIM-based inactive profile cleanup ( CIM-based profile management )
-  Windows PowerShell : 7.0 or later
-  Permissions : Administrator 
-  Runs on win 11, Remove related registry entries under: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList
-  - Default exclusions:
-   - Administrator
-   - Default
-   - Default User
-   - Public
-   - WDAGUtilityAccount
+**3. Or run the CLI**
+
+```powershell
+& '.\PsRolfCli - Win11 - Remove-InactiveLocalUserProfiles.ps1'
 ```
 
-# 🖥️ PsGuiRolf - Win11
-```
-`PsGuiRolf - Win11` is the next-generation GUI where we go from WPF to XAML GUI application for managing local and remote Windows user profiles.
-- XAML interface
-- CIM operations
-- WSMan → DCOM fallback
-- Improved safety controls
-- Better logging and exporting
-It is designed for enterprise administration and modern Windows environments.
-```
-![](githubRepoContentDeleteIfYouWant/img/7.jpg)
+---
 
+## Configuration
 
+| Setting | Default | Description |
+|---|---|---|
+| `$DaysFilterAccounts` | `(Get-Date).AddDays(-180)` | Profiles not used since this date are treated as inactive |
 
+The CLI always excludes `Administrator`, `Default`, `Default User`, `Public` and `WDAGUtilityAccount`.
 
+---
 
+## Changelog
 
+**1.2**
+- Improved main script
+
+---
+
+<p align="center">
+  Made by <a href="https://www.linkedin.com/in/fardin-barashi-a56310a2/">Fardin Barashi</a> · <a href="LICENSE">License</a>
+</p>
